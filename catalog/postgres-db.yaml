@@ -1,0 +1,14 @@
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: postgres-db
+  description: PostgreSQL database for storing application data
+  tags:
+    - postgresql
+    - database
+    - storage
+spec:
+  type: database
+  lifecycle: production
+  owner: team-backend
+  system: payment-system

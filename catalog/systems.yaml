@@ -1,0 +1,33 @@
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: payment-system
+  description: System for handling payment processing
+spec:
+  owner: team-backend
+  domain: payments
+---
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: dashboard-system
+  description: System for user dashboard interfaces
+spec:
+  owner: team-frontend
+  domain: frontend
+---
+apiVersion: backstage.io/v1alpha1
+kind: Domain
+metadata:
+  name: payments
+  description: Payment processing domain
+spec:
+  owner: team-backend
+---
+apiVersion: backstage.io/v1alpha1
+kind: Domain
+metadata:
+  name: frontend
+  description: User interface domain
+spec:
+  owner: team-frontend

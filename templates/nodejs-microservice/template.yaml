@@ -1,0 +1,90 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: nodejs-microservice-template
+  title: Node.js Microservice
+  description: Create a Node.js microservice with Express
+  tags:
+    - recommended
+    - nodejs
+    - express
+    - microservice
+  annotations:
+    backstage.io/techdocs-ref: github:backstage/backstage
+spec:
+  owner: team-backend
+  type: service
+
+  parameters:
+    - title: Provide information about the microservice
+      required:
+        - component_id
+        - owner
+        - description
+      properties:
+        component_id:
+          title: Name
+          type: string
+          description: Unique name of the component
+          ui:field: EntityNamePicker
+        description:
+          title: Description
+          type: string
+          description: Help others understand what this microservice is for
+        owner:
+          title: Owner
+          type: string
+          description: Owner of the component
+          ui:field: OwnerPicker
+          ui:options:
+            allowedKinds:
+              - Group
+    
+    - title: Choose microservice options
+      required:
+        - port
+      properties:
+        port:
+          title: Service Port
+          type: number
+          default: 3000
+          description: The port that the microservice will listen on
+        database:
+          title: Include Database Connection
+          description: Whether to include database connection setup
+          type: boolean
+          default: false
+        metrics:
+          title: Include Metrics
+          description: Whether to include Prometheus metrics
+          type: boolean
+          default: false
+
+  steps:
+    - id: template
+      name: Fetch Skeleton + Template
+      action: fetch:template
+      input:
+        url: ./skeleton
+        values:
+          component_id: ${{ parameters.component_id }}
+          description: ${{ parameters.description }}
+          owner: ${{ parameters.owner }}
+          port: ${{ parameters.port }}
+          database: ${{ parameters.database }}
+          metrics: ${{ parameters.metrics }}
+
+    - id: publish
+      name: Publish
+      action: catalog:register
+      input:
+        catalogInfoPath: "/catalog-info.yaml"
+        optional: true
+
+  output:
+    links:
+      - title: Repository
+        url: ${{ steps.publish.output.remoteUrl }}
+      - title: Open in catalog
+        icon: catalog
+        entityRef: ${{ steps.publish.output.entityRef }}

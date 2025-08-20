@@ -1,0 +1,53 @@
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-backend
+  description: Backend development team
+spec:
+  type: team
+  profile:
+    displayName: Backend Team
+    email: backend@example.com
+  children: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: Group
+metadata:
+  name: team-frontend
+  description: Frontend development team
+spec:
+  type: team
+  profile:
+    displayName: Frontend Team
+    email: frontend@example.com
+  children: []
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: admin-user
+spec:
+  profile:
+    displayName: Admin User
+    email: admin@example.com
+  memberOf: [team-backend, team-frontend]
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: developer-user
+spec:
+  profile:
+    displayName: Developer User
+    email: developer@example.com
+  memberOf: [team-backend]
+---
+apiVersion: backstage.io/v1alpha1
+kind: User
+metadata:
+  name: viewer-user
+spec:
+  profile:
+    displayName: Viewer User
+    email: viewer@example.com
+  memberOf: []

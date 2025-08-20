@@ -1,0 +1,1 @@
+export { buildStatusPlugin, BuildStatusPage } from './plugin';

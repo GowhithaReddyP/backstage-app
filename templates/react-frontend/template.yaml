@@ -1,0 +1,94 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: react-frontend-template
+  title: React Frontend Application
+  description: Create a React frontend application with TypeScript
+  tags:
+    - recommended
+    - react
+    - typescript
+    - frontend
+  annotations:
+    backstage.io/techdocs-ref: github:backstage/backstage
+spec:
+  owner: team-frontend
+  type: website
+
+  parameters:
+    - title: Provide information about the frontend application
+      required:
+        - component_id
+        - owner
+        - description
+      properties:
+        component_id:
+          title: Name
+          type: string
+          description: Unique name of the component
+          ui:field: EntityNamePicker
+        description:
+          title: Description
+          type: string
+          description: Help others understand what this frontend application is for
+        owner:
+          title: Owner
+          type: string
+          description: Owner of the component
+          ui:field: OwnerPicker
+          ui:options:
+            allowedKinds:
+              - Group
+    
+    - title: Choose frontend options
+      required:
+        - port
+      properties:
+        port:
+          title: Development Port
+          type: number
+          default: 3000
+          description: The port that the development server will listen on
+        routing:
+          title: Include React Router
+          description: Whether to include React Router for navigation
+          type: boolean
+          default: true
+        stateManagement:
+          title: State Management
+          description: Choose a state management solution
+          type: string
+          enum:
+            - none
+            - redux
+            - context
+          default: context
+
+  steps:
+    - id: template
+      name: Fetch Skeleton + Template
+      action: fetch:template
+      input:
+        url: ./skeleton
+        values:
+          component_id: ${{ parameters.component_id }}
+          description: ${{ parameters.description }}
+          owner: ${{ parameters.owner }}
+          port: ${{ parameters.port }}
+          routing: ${{ parameters.routing }}
+          stateManagement: ${{ parameters.stateManagement }}
+
+    - id: publish
+      name: Publish
+      action: catalog:register
+      input:
+        catalogInfoPath: "/catalog-info.yaml"
+        optional: true
+
+  output:
+    links:
+      - title: Repository
+        url: ${{ steps.publish.output.remoteUrl }}
+      - title: Open in catalog
+        icon: catalog
+        entityRef: ${{ steps.publish.output.entityRef }}

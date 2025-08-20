@@ -1,0 +1,19 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: dashboard-ui
+  description: React frontend for the dashboard interface
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+    github.com/project-slug: my-company/dashboard-ui
+  tags:
+    - react
+    - frontend
+    - web
+spec:
+  type: website
+  lifecycle: production
+  owner: team-frontend
+  system: dashboard-system
+  consumesApis:
+    - payments-api

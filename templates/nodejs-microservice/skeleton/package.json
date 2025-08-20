@@ -1,0 +1,25 @@
+{
+  "name": "${{ values.component_id }}",
+  "version": "1.0.0",
+  "description": "${{ values.description }}",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "jest"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "helmet": "^7.0.0",
+    "morgan": "^1.10.0"{% if values.database %},
+    "pg": "^8.11.0",
+    "knex": "^2.4.2"{% endif %}{% if values.metrics %},
+    "prom-client": "^14.2.0"{% endif %}
+  },
+  "devDependencies": {
+    "jest": "^29.5.0",
+    "nodemon": "^2.0.22",
+    "supertest": "^6.3.3"
+  }
+}

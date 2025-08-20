@@ -1,0 +1,21 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: payments-service
+  description: Microservice for handling payment processing
+  annotations:
+    backstage.io/techdocs-ref: dir:.
+    github.com/project-slug: my-company/payments-service
+  tags:
+    - nodejs
+    - microservice
+    - backend
+spec:
+  type: service
+  lifecycle: production
+  owner: team-backend
+  system: payment-system
+  providesApis:
+    - payments-api
+  dependsOn:
+    - resource:default/postgres-db

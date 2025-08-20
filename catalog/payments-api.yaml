@@ -1,0 +1,27 @@
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: payments-api
+  description: API for payment processing operations
+  tags:
+    - rest
+    - json
+    - payments
+spec:
+  type: openapi
+  lifecycle: production
+  owner: team-backend
+  system: payment-system
+  definition: |
+    openapi: 3.0.0
+    info:
+      title: Payments API
+      version: 1.0.0
+      description: API for processing payments
+    paths:
+      /payments:
+        post:
+          summary: Process a payment
+          responses:
+            '200':
+              description: Payment processed successfully
